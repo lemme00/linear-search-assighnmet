@@ -1,0 +1,39 @@
+#include <iostream>
+#include <string>
+#include <vector>
+
+struct Person {
+    std::string name;
+    int age;
+};
+
+// Linear Search Algorithm
+int linearSearch(const std::vector<Person>& list, std::string target) {
+    for (int i = 0; i < list.size(); i++) {
+        if (list[i].name == target) {
+            return i; // Return the index if found
+        }
+    }
+    return -1; // Return -1 if not found
+}
+
+int main() {
+    // Dataset initialization
+    std::vector<Person> people = {
+        {"lil yahu", 67},
+        {"lebron james", 23},
+        {"french montana", 50}
+    };
+
+    std::string searchName = "lebron james";
+    int result = linearSearch(people, searchName);
+
+    if (result != -1) {
+        std::cout << "Found: " << people[result].name 
+                  << " (Age: " << people[result].age << ") at index " << result << std::endl;
+    } else {
+        std::cout << "Name not found in the list." << std::endl;
+    }
+
+    return 0;
+}
